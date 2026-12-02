@@ -19,7 +19,8 @@ The run-through follows the four things the proposal promised for Checkpoint 4:
 2. Confirm Ollama is running and has the local model (the Fastest pick runs on the laptop). If it is not running, the Models page shows the local model as unavailable.
 3. Check the pill at the top right: it should say 2 models are unavailable (Mercury 3 and Gemma 4 26B A4B).
 4. Warm up for free: on **Router**, pick **Lowest cost** and press **Run prompt** once. It should return gpt-oss-120b and 72 km/h. This wakes the free OVHcloud endpoint for the fallback.
-5. Keep the deck and the backup recording open. Never show `backend/.env`.
+5. Open **Models** and check that Gemini 4 Argon and Gemini 4 Carbon show the price change found on December 2 ($2 / $10 to $4 / $20 per million tokens) and that nothing else changed. If something did, re-check the Router picks before class.
+6. Keep the deck and the backup recording open. Never show `backend/.env`.
 
 ### Steps
 
@@ -55,6 +56,10 @@ If someone asks what happens when a provider fails mid-run: the chosen model get
 - **OpenRouter unreachable:** the pill says "Live check failed". Previews still work from the dated snapshot, and Lowest cost still works because it does not use OpenRouter.
 - **Server down:** rerun `./scripts/demo.ps1` and reload.
 - **The app cannot be restarted:** play `docs/demo/checkpoint-4-backup-demo.webm`.
+
+### If the laptop fails
+
+The same pages are at https://web-production-961deca9.up.railway.app. There the local Qwen has no Ollama, so it shows as unavailable and the Fastest pick differs. Live calls are capped at 6 per visitor and 60 a day. Model calls need the OpenRouter key set in the Railway service's variables. Without the key, every pool and priority picks the free gpt-oss-120b (OVHcloud) and **Run prompt** still works through it. Check the picks on the live site before class, and use the backup recording if both the laptop and the site fail.
 
 ## Checkpoint 2 walkthrough (earlier console)
 
