@@ -1138,7 +1138,8 @@ The full record is `docs/checkpoint-3-progress.md`. Key facts:
 - **Public deployment:** https://web-production-961deca9.up.railway.app on Railway (project `adaptive-llm-router`, service `web`), built from GitHub `main` with the root `Dockerfile`. `PUBLIC_MODE=true`: 60 live calls a day shared and 6 per visitor, a $0.02 cap per call, and Lab runs and saving off (`backend/app/public.py`, `docs/deploy.md`). The owner sets `OPENROUTER_API_KEY` in Railway. Push-triggered redeploys need Railway's GitHub app to have access to the repo. Railway stopped reading `railway.json` on 2026-12-01, so it was removed on 2026-12-02. The service variable `RAILWAY_DOCKERFILE_PATH=Dockerfile` keeps the Dockerfile build, and the owner sets the health check path (`/api/v1/health`) in the dashboard.
 - **Scoring fix study:** `python -m app.learned.scoring_fix` writes `data/learned/scoring-fix-study.json`; `GET /learned/scoring-fix`; the Research section "Fixing the scoring flaw". The frozen router is unchanged.
 - **Accessibility and speed:** an axe sweep and keyboard tests (`frontend/e2e`) run in the CI `accessibility` job; hashed assets are cached for a year; charts load lazily.
-- **Tests:** backend 149, validation 36, frontend 27, browser 27 + 2.
+- **Tests:** backend 154, validation 36, frontend 27, browser 27 + 2.
+- **README and figures (2026-12-02):** the README is organized around the results, with Mermaid diagrams (decision flow, evidence pipeline, timeline). `app.learned.plots` also writes `final-model-landscape`, `final-routing-mix`, `final-routing-errors` and `provider-changes-timeline` (its `--wide-study` option points at `wide-study.json`). The CI workflow is now named "Checks".
 
 **Local environment.**
 - mypy must run as `python -m mypy --config-file backend/pyproject.toml`: Application Control blocks `mypy.exe`, and without `--config-file` strict mode was silently not applied. The check script and CI are fixed.

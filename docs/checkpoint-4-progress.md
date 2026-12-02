@@ -877,9 +877,19 @@ Told, both routers leave Gemma and Mercury at once; with old estimates they keep
 - **Railway settings.** `railway config migrate status` reports that no service reads `railway.json` any more (Railway stopped reading it on 2026-12-01), and the service's own builder setting was Railpack. The service variable `RAILWAY_DOCKERFILE_PATH=Dockerfile` now keeps the Dockerfile build, set without a redeploy, and `railway.json` was removed. The health check path has to be set in the dashboard. The CLI's `environment edit` reported "No changes to apply" for every service setting.
 - **Hosted site:** a redeploy of `main` from GitHub (`railway redeploy --from-source`) built from the Dockerfile with these settings and went live on 2026-12-02; health, public mode, the live check and the scoring-fix data all answer. It has no OpenRouter key yet, so every pool and priority picks the free gpt-oss-120b there. Pushes still do not redeploy on their own.
 
+### README and four more figures (December 2)
+
+- **README:** rebuilt around the results: a results table, Mermaid diagrams of how a decision is made, how the evidence was built, and the checkpoints and provider changes, the model table, the site's pages, quick start, how to reproduce the numbers, and the checkpoint history.
+- **Figures:** `python -m app.learned.plots` now also draws four figures from the committed reports:
+  - `final-model-landscape`: right answers against billed cost for 16 models (Mercury 3 left out), with the router's three settings;
+  - `final-routing-mix`: how many fresh prompts each strategy sent to each model (best quality: 197 to Gemini 4 Argon, 100 to Gemma 4 26B, 3 to Nemotron 3 Ultra);
+  - `final-routing-errors`: wrong answers by kind at each priority (best quality: 14 with no model right, 2 under-routed, 2 other) and the extra cost of over-routing;
+  - `provider-changes-timeline`: the checkpoints and the five provider changes.
+  The existing figures are byte-identical, and a second run changes nothing.
+
 ### Tests at the end of the week
 
-- **Backend:** 149 tests pass. ruff and mypy are clean.
+- **Backend:** 154 tests pass. ruff and mypy are clean.
 - **Data:** validation passes 36 of 36 checks.
 - **Frontend:** 27 unit tests pass.
 - **Browser:** 27 accessibility and keyboard tests and 2 smoke tests pass.
