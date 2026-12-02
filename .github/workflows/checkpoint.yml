@@ -1,4 +1,4 @@
-name: Checkpoint 2 verification
+name: Checks
 
 on:
   push:
