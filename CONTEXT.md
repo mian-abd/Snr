@@ -1126,9 +1126,16 @@ The full record is `docs/checkpoint-3-progress.md`. Key facts:
 - **Demo guide:** `docs/live-demo-guide.md` now has a Checkpoint 4 run-through organized by the proposal's four promises (router, stress test, complete flow, research, oracle, robustness), with a "Before class" list and failure cases.
 - **Deck:** `docs/presentations/Adaptive_LLM_Router_Checkpoint_4.pptx` (10 slides, about 6 minutes). The owner records the complete backup run-through; `docs/demo/checkpoint-4-backup-demo.webm` is still the 2 min 22 s recording of the November 26 features.
 - **Tests:** backend 124 pass, validation 29 of 29; frontend and end-to-end unchanged (23 and 2).
-- **Left:** the final report (owner), rehearsal, tag `checkpoint-4` after it, presenting on December 3.
+- **Left (as of 2026-11-26):** the final report, rehearsal, the `checkpoint-4` tag, presenting on December 3.
 
-- **Public deployment:** https://web-production-961deca9.up.railway.app on Railway (project `adaptive-llm-router`, service `web`), built from GitHub `main` with the root `Dockerfile`. `PUBLIC_MODE=true`: 60 live calls a day shared and 6 per visitor, a $0.02 cap per call, and Lab runs and saving off (`backend/app/public.py`, `docs/deploy.md`). The owner sets `OPENROUTER_API_KEY` in Railway. Push-triggered redeploys need Railway's GitHub app to have access to the repo. `railway.json` is read until 2026-12-01; after that, set the health check path in the dashboard.
+**2026-12-02 (night before the presentation).**
+- **Final report written:** `docs/report/final-report.md`, plus `Adaptive_LLM_Router_Final_Report.docx` (39 pages) and its PDF. The .docx is built from the Markdown with docx-js, outside the repo; the table of contents and the PDF come from Word. It reconciles numbers with `data/learned/*.json` where the docs differ (e.g. 14 prompts no frozen-pool model got right, against 9 for all 17 models on the Prompts page).
+- **Third model-removing or price-doubling change:** Gemini 4 Argon and Carbon listed at $4 / $20 (from $2 / $10); repriced automatically, no demo pick changed. Five provider changes in all (report Table 17).
+- **Deck corrected:** slide 9 now says the two fixes were tested, not adopted; slides 6 and 9 mention the Gemini price; slide 10 has the live site.
+- **Tag:** `checkpoint-4` on the final commit of 2026-12-02. Move it if the rehearsal changes code.
+- **Left (owner):** the backup recording, rehearsal, Railway key, health check path and GitHub app access, presenting.
+
+- **Public deployment:** https://web-production-961deca9.up.railway.app on Railway (project `adaptive-llm-router`, service `web`), built from GitHub `main` with the root `Dockerfile`. `PUBLIC_MODE=true`: 60 live calls a day shared and 6 per visitor, a $0.02 cap per call, and Lab runs and saving off (`backend/app/public.py`, `docs/deploy.md`). The owner sets `OPENROUTER_API_KEY` in Railway. Push-triggered redeploys need Railway's GitHub app to have access to the repo. Railway stopped reading `railway.json` on 2026-12-01, so it was removed on 2026-12-02. The service variable `RAILWAY_DOCKERFILE_PATH=Dockerfile` keeps the Dockerfile build, and the owner sets the health check path (`/api/v1/health`) in the dashboard.
 - **Scoring fix study:** `python -m app.learned.scoring_fix` writes `data/learned/scoring-fix-study.json`; `GET /learned/scoring-fix`; the Research section "Fixing the scoring flaw". The frozen router is unchanged.
 - **Accessibility and speed:** an axe sweep and keyboard tests (`frontend/e2e`) run in the CI `accessibility` job; hashed assets are cached for a year; charts load lazily.
 - **Tests:** backend 149, validation 36, frontend 27, browser 27 + 2.

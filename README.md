@@ -78,6 +78,7 @@ See the [week of November 26](docs/checkpoint-4-progress.md#week-of-november-26-
 
 ## Checkpoint 4 (week of Dec 3)
 
+- **Final report:** [docs/report/final-report.md](docs/report/final-report.md), with a Word copy and a PDF in [docs/report/](docs/report/). It covers the design, method, final held-out evaluation, oracle and routing errors, robustness, the pool studies, the tested scoring fix, deployment, limits, ethics, and the exact model and benchmark versions.
 - Deck: `docs/presentations/Adaptive_LLM_Router_Checkpoint_4.pptx` (10 slides, about 6 minutes).
 - Demo guide: [docs/live-demo-guide.md](docs/live-demo-guide.md), organized by the four things the proposal promised for Checkpoint 4.
 - ERNIE 5.5 Flash is complete: 254 of 300 fresh prompts right, never chosen. The wide study was rebuilt with 17 models and every headline number is unchanged.
@@ -86,6 +87,7 @@ See the [week of November 26](docs/checkpoint-4-progress.md#week-of-november-26-
 - Live public demo: https://web-production-961deca9.up.railway.app, on Railway, built from `main`. Public mode limits live model calls (see [docs/deploy.md](docs/deploy.md)).
 - The scoring fix, tested on the robustness scenarios: it holds the lowest-cost setting at 268 right when the free models fail half their calls (frozen router: 137), but over-corrects when the most expensive model's price rises fourfold.
 - Accessibility: an axe sweep of every page in both themes runs in CI, with no serious or critical problems. The first page is 26% lighter.
+- December 2: the live catalog check found Gemini 4 Argon and Gemini 4 Carbon at twice their snapshot price ($4 / $20 per million tokens) and repriced them; no demo pick changed.
 
 See the [week of December 3](docs/checkpoint-4-progress.md#week-of-december-3).
 

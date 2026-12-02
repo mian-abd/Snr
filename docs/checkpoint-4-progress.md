@@ -763,13 +763,13 @@ The site shows the same data as interactive charts on the Research page.
 
 ## Week of December 3
 
-This records the proposal's work-plan items for the week of December 3 that could be done ahead of the presentation, on 2026-11-24 to 26. The final report is left to the owner.
+This records the proposal's work-plan items for the week of December 3 that could be done ahead of the presentation, on 2026-11-24 to 26 and on 2026-12-02.
 
 | Proposal item (week of Dec 3) | Status |
 | --- | --- |
-| Finalize the report and project documentation | Documentation done (this file, the README, the context file, the demo guide); the report is left to the owner |
-| Create Checkpoint 4 slides and a complete backup recording | Slides done: `docs/presentations/Adaptive_LLM_Router_Checkpoint_4.pptx`. The owner records the complete backup run-through |
-| Practice the full demonstration and tag the final code version | Run-through written ([live demo guide](live-demo-guide.md)) with a timed class script; tag `checkpoint-4` after the rehearsal |
+| Finalize the report and project documentation | Done on 2026-12-02: the [final report](report/final-report.md), with a Word copy and a PDF in `docs/report/`; documentation done (this file, the README, the context file, the demo guide) |
+| Create Checkpoint 4 slides and a complete backup recording | Slides done: `docs/presentations/Adaptive_LLM_Router_Checkpoint_4.pptx`, corrected on 2026-12-02. The owner records the complete backup run-through |
+| Practice the full demonstration and tag the final code version | Run-through written ([live demo guide](live-demo-guide.md)) with a timed class script; the final code is tagged `checkpoint-4` |
 | Present and submit | The owner's |
 
 ### ERNIE 5.5 Flash completed
@@ -869,6 +869,14 @@ Told, both routers leave Gemma and Mercury at once; with old estimates they keep
   - Added: a "Skip to content" link, a visible focus ring everywhere, text tables behind the scatter and path charts, and keyboard tests for the palette and the sliders.
 - **Speed:** the first page transfers 292 KB instead of 398 KB, because the bar-chart library now loads only when a chart nears the screen. Text fonts are preloaded, and hashed files are cached for a year.
 
+### December 2: a third provider change, and the night-before checks
+
+- **Gemini prices doubled.** The live catalog check found Gemini 4 Argon and Gemini 4 Carbon listed at $4 / $20 per million input / output tokens, up from $2 / $10 in the snapshot (host Google AI Studio). It is the third change that removed a model or doubled a price, after Mercury 3's retirement (2026-11-12) and Gemma 4 26B A4B losing its pinned host (found 2026-11-26); the [final report](report/final-report.md#62-provider-changes-during-the-project) lists all five provider changes. The check reprices both models automatically; the Models page shows the change. Nothing else changed: Gemma 4 26B and Mercury 3 are still unavailable.
+- **Demo picks re-checked** with the demo prompt, locally with the live check: standard pool, Best quality and Lowest cost pick gpt-oss-120b, Fastest and Balanced pick Qwen 3.5 9B (local); with flagships, GPT-6.1 Sol except Lowest cost (gpt-oss-120b); with every model, MiMo-V2.6 Flash for Best quality, Muse Ember for Fastest and Balanced, gpt-oss-120b for Lowest cost. Making Qwen 2 or 3 times slower still moves Fastest to DeepSeek V4 Flash. These match the [live demo guide](live-demo-guide.md).
+- **Deck corrected.** Slide 9 said the two design fixes were "recommended, not tested"; it now says "tested, not adopted", with the results. Slides 6 and 9 mention the Gemini price change, and slide 10 gives the live site's address. The demo guide has a "before class" check for the price change and an "If the laptop fails" section for the hosted site.
+- **Railway settings.** `railway config migrate status` reports that no service reads `railway.json` any more (Railway stopped reading it on 2026-12-01), and the service's own builder setting was Railpack. The service variable `RAILWAY_DOCKERFILE_PATH=Dockerfile` now keeps the Dockerfile build, set without a redeploy, and `railway.json` was removed. The health check path has to be set in the dashboard. The CLI's `environment edit` reported "No changes to apply" for every service setting.
+- **Hosted site:** healthy and in public mode, still serving the deploy of 2026-11-26. It has no OpenRouter key yet, so every pool and priority picks the free gpt-oss-120b there.
+
 ### Tests at the end of the week
 
 - **Backend:** 149 tests pass. ruff and mypy are clean.
@@ -878,15 +886,7 @@ Told, both routers leave Gemma and Mercury at once; with old estimates they keep
 
 ### Left
 
-- **The final report:**
-  - the method;
-  - the two evaluations;
-  - the error analysis;
-  - the robustness results;
-  - the pool studies: a fast, accurate flagship helps the faster settings, the expensive flagships are never chosen, and cheap models add small gains at the lowest-cost setting but none that is significant;
-  - the limits: benchmarks are not real traffic, they are at the ceiling for strong models, prompt features add little here, and the router only knows the models it was measured on.
-- **The two design fixes were tested, not adopted:** fixed cost and time references and a small default reliability weight, evaluated as a variant next to the frozen router (see [The scoring fix, tested](#the-scoring-fix-tested)). The report should present them as a tested recommendation: the frozen router remains the evaluated system.
-- **Recording** the complete backup run-through.
-- **Rehearsing** the demonstration with the [live demo guide](live-demo-guide.md).
-- **Tagging** the final code version `checkpoint-4` after the rehearsal.
-- **Presenting** on December 3.
+- **Recording** the complete backup run-through (the owner).
+- **Rehearsing** the demonstration with the [live demo guide](live-demo-guide.md) (the owner). If the rehearsal changes any code, move the `checkpoint-4` tag to the new commit.
+- **Hosted site** (the owner, in the Railway dashboard): add the `OPENROUTER_API_KEY` variable (a separate key with a small credit limit), set the health check path to `/api/v1/health`, and give Railway's GitHub app access to the repository so that pushes redeploy.
+- **Presenting** on December 3 and submitting the final materials (the owner).
