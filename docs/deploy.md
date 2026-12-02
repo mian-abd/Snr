@@ -81,13 +81,21 @@ From the repo root, with the [Railway CLI](https://docs.railway.com/guides/cli) 
 
 1. `railway login`
 2. `railway init` for a new project, or `railway link` to use an existing one.
-3. `railway up` builds the root `Dockerfile` (configured by `railway.json`) and deploys it.
-   Railway waits for `/api/v1/health` to answer before it switches traffic.
-4. In the Railway dashboard, open the service's **Variables** tab and add
+3. `railway variable set RAILWAY_DOCKERFILE_PATH=Dockerfile --skip-deploys` makes Railway
+   build the root `Dockerfile` instead of guessing a builder.
+4. In the dashboard, under the service's **Settings > Deploy**, set **Healthcheck Path** to
+   `/api/v1/health`, so Railway waits for it to answer before it switches traffic.
+5. `railway up` builds and deploys. To deploy on every push instead, connect the service to
+   the GitHub repository (`railway service source connect --repo <owner>/<repo> --branch main`)
+   and give Railway's GitHub app access to that repository.
+6. In the Railway dashboard, open the service's **Variables** tab and add
    `OPENROUTER_API_KEY` (the separate, limited key) and `OPENROUTER_SITE_URL`. Change the
    `PUBLIC_*` limits there too if you want different ones. Saving redeploys the service.
-5. `railway domain` generates a public URL (or use **Settings > Networking** in the
+7. `railway domain` generates a public URL (or use **Settings > Networking** in the
    dashboard). Set `OPENROUTER_SITE_URL` to it.
+
+These settings live on the Railway service. Railway stopped reading `railway.json` on
+2026-12-01, so the repository no longer has one.
 
 Check it: open the URL, then `https://<your-domain>/api/v1/health` should show
 `"public_mode": true` and the calls left.
